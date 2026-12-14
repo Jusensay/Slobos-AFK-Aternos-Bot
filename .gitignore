@@ -2,3 +2,8 @@ node_modules/
 npm-debug.log*
 .env
 *.log
+
+# runtime content store (seeded from site/data/seed.json on first boot)
+site/data/db.json
+site/data/session.key
+public/uploads/

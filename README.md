@@ -1,48 +1,79 @@
-# 🤖 Slobos & Mr. Juice Aternos 24/7 Hosting Bot
+# دبیرستان سمپاد شهید بهشتی بهشهر — وب‌سایت رسمی
 
-A Minecraft bot that helps keep an Aternos server online 24/7 by automatically joining it using a Mineflayer-based bot. Perfect for SMPs or small multiplayer servers that shut down when no players are online.
+وب‌سایت رسمی **دبیرستان سمپاد شهید بهشتی بهشهر** (سازمان ملی پرورش استعدادهای درخشان) همراه با
+پیشخوان مدیریت محتوا.
 
----
-
-## ✨ Features
-*   ✅ **Auto-Connect**: Automatically joins your server.
-*   ✅ **Infinite Uptime**: Prevents AFK kicks and server shutdowns.
-*   ✅ **Smart Reconnect**: Automatically reconnects if the internet drops or server restarts.
-*   ✅ **Render-Ready**: Includes "Self-Ping" to run 24/7 for FREE on Render.com.
-*   ✅ **Plugin Support**: Compatible with Paper/Spigot/Bukkit (auto-auth included).
+Shahid Beheshti SAMPAD High School — Behshahr, Iran.
 
 ---
 
-## 🛠️ Requirements
-*   **GitHub Account**
-*   **Aternos Server**
-*   **Render Account** (for 24/7 hosting)
-*   **Common Sense!** 🧠        
+## اجرا
 
----
+```bash
+npm install
+npm start          # وب‌سایت روی http://localhost:3000
+npm run dev        # همان، با راه‌اندازی مجدد خودکار هنگام تغییر فایل‌های سرور
+npm run start:bot  # اجرای ربات AFK قدیمی (index.js) — بخشی از وب‌سایت نیست
+npm test           # بررسی نحو (syntax) همه فایل‌های سرور و مرورگر
+```
 
-## 🚀 Setup Guide
+وب‌سایت با **Node.js + Express** و HTML سمت سرور ساخته شده است؛ بدون مرحله build.
+فایل‌های استاتیک از `public/` سرو می‌شوند و تغییر در CSS/JS بدون راه‌اندازی مجدد اعمال می‌شود.
+تغییر در فایل‌های `site/*.js` نیازمند راه‌اندازی مجدد سرور است.
 
-We have made setup super easy! Check out the guide below:
+## ساختار
 
-[**Detailed Google Doc Guide**](https://docs.google.com/document/d/1Fl0dRzP6O30ehp5-QcaB11IobF8I1JJhKUipzCWiCYA/edit?tab=t.0).
+```
+server.js            مسیرها (routes)، API، احراز هویت، 404/500، sitemap و robots
+site/
+  store.js           مخزن محتوا روی JSON (site/data/db.json) + بذر اولیه
+  auth.js            ورود مدیر با scrypt و کوکی امضاشده (HMAC)
+  api.js             REST پیشخوان، فرم تماس، بارگذاری فایل
+  search.js          جستجوی سراسری با نرمال‌سازی فارسی
+  ui.js              چیدمان، هدر/فوتر، آیکون‌ها، تقویم هجری شمسی
+  home.js            صفحه اصلی (هیرو، خوش‌آمد، کارت‌ها، آمار، …)
+  pages.js           صفحه‌های عمومی
+  admin-view.js      پوسته پیشخوان مدیریت
+  data/seed.js       محتوای اولیه (فقط اطلاعات تأییدشده)
+public/
+  assets/css/main.css   سیستم طراحی
+  assets/js/site.js     تعامل‌های سایت
+  assets/js/admin.js    پیشخوان مدیریت
+  assets/img            تصاویر مدرسه
+  assets/fonts          Vazirmatn (self-hosted)
+  uploads               فایل‌های بارگذاری‌شده (در git نیست)
+```
 
----
+## متغیرهای محیطی
 
-## ⚙️ Usage
-*   **Start**: Just turn on your Aternos server. The bot will join automatically.
-*   **Status**: Visit the Render URL to see a status dashboard.
-*   **Chat**: The bot logs chat to the console.
+| نام | توضیح |
+| --- | --- |
+| `PORT` | درگاه سرور (پیش‌فرض ۳۰۰۰) |
+| `ADMIN_USERNAME` | نام کاربری مدیر (پیش‌فرض `admin`) |
+| `ADMIN_PASSWORD` | گذرواژه مدیر. **در محیط واقعی الزامی است.** اگر تنظیم نشود، گذرواژه توسعه فعال می‌ماند و در پیشخوان هشدار نمایش داده می‌شود. |
+| `SESSION_SECRET` | کلید امضای کوکی نشست. اگر تنظیم نشود، یک کلید تصادفی در `site/data/session.key` ساخته می‌شود. |
 
----
+ورود به پیشخوان: `/admin/login` — صفحه‌های `/admin` با `noindex` و پشت احراز هویت هستند و
+همه مسیرهای `/api/admin/*` بدون نشست معتبر پاسخ ۴۰۱ می‌دهند.
 
-## ⚠️ Disclaimer
-This project is not affiliated with Aternos, Mojang, or Microsoft. Use at your own risk. Misuse may violate platform terms of service. This bot does not bypass Aternos queue limits; it only keeps the server active once it is online.
+## محتوا
 
----
+محتوای سایت در `site/data/db.json` نگهداری می‌شود و در اولین اجرا از `site/data/seed.js` ساخته می‌شود
+(این فایل در git نیست). تمام بخش‌های سایت از پیشخوان مدیریت قابل ویرایش‌اند:
 
-## ❤️ Credits
-*   **Slobos (Discord: sloboscc)** — Original creator & idea. (The GOAT 🐐)
-*   **Mr.Juice (Discord: Mr.Juice3046)** — Updates, Guide, & Maintenance.
+اخبار و اطلاعیه‌ها · اسلایدر · گالری تصاویر · افتخارات · کادر آموزشی · امکانات · برنامه امتحانات ·
+برنامه هفتگی · منابع آموزشی · کتابخانه · رویدادها · پیام‌های دریافتی · صفحات ثابت · آمار مدرسه ·
+تنظیمات ظاهر، انیمیشن، تماس و سئو · کاربران و دسترسی‌ها.
 
-**License**: MIT License
+### داده‌های تأییدنشده
+
+آمار مدرسه، افتخارات، کادر آموزشی، اطلاعات تماس و تاریخ‌ها **خالی** شروع می‌شوند و تا زمانی که
+مدیر آن‌ها را ثبت و تأیید نکند در سایت منتشر نمی‌شوند. برای نمایش اعداد آمار، در
+«مدیریت آمار مدرسه» مقدار را وارد و گزینه «آمار تأیید شده» را فعال کنید.
+
+## دسترس‌پذیری و کارایی
+
+- `lang="fa"` و `dir="rtl"`، تقویم هجری شمسی، اعداد فارسی
+- پشتیبانی از `prefers-reduced-motion` (خاموش‌شدن انیمیشن معرفی، پارالاکس و شمارنده‌ها)
+- حرکت‌های سه‌بعدی با CSS (`perspective`, `preserve-3d`) — بدون وابستگی به WebGL
+- تصاویر WebP، `loading="lazy"`، فونت‌های self-hosted با `font-display: swap`

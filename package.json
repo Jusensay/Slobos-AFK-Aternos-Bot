@@ -1,13 +1,15 @@
 {
-  "name": "minecraft-afk-bot",
-  "version": "2.2",
-  "description": "Robust AFK bot for Minecraft servers with infinite uptime.",
-  "main": "index.js",
+  "name": "sampad-behshahr-website",
+  "version": "1.0.0",
+  "description": "وب‌سایت رسمی دبیرستان سمپاد شهید بهشتی بهشهر — سایت مدرسه با پیشخوان مدیریت",
+  "main": "server.js",
   "scripts": {
-    "start": "node index.js",
-    "test": "node --check index.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "start:bot": "node index.js",
+    "test": "node --check server.js && node --check site/store.js && node --check site/auth.js && node --check site/ui.js && node --check site/home.js && node --check site/pages.js && node --check site/search.js && node --check site/api.js && node --check site/admin-view.js && node --check public/assets/js/site.js && node --check public/assets/js/admin.js"
   },
-  "author": "Lamgerr",
+  "author": "Shahid Beheshti SAMPAD High School — Behshahr",
   "license": "MIT",
   "dependencies": {
     "express": "^4.18.1",
