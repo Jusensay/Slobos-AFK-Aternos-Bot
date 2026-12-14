@@ -449,6 +449,7 @@ ${isAdmin ? '' : header({ settings, active, user })}
 ${isAdmin ? '' : footer({ settings, user })}
 ${isAdmin ? '' : searchOverlay()}
 <script src="/assets/js/site.js" defer></script>
+${active === '/' ? '<script src="/assets/js/hero-scrub.js" defer></script>' : ''}
 ${isAdmin ? '<script src="/assets/js/admin.js" defer></script>' : ''}
 </body>
 </html>`;

@@ -57,29 +57,23 @@ function featuredNewsCard(article) {
 
 /* -------------------------------------------------------------- sections */
 
-function heroSection(settings, slides) {
-  const dots =
-    slides.length > 1
-      ? `<div class="hero__dots" role="tablist" aria-label="تصاویر مدرسه">${slides
-          .map(
-            (slide, i) =>
-              `<button role="tab" class="hero__dot${i === 0 ? ' is-active' : ''}" data-slide="${i}" data-image="${esc(
-                slide.image
-              )}" aria-label="تصویر ${faNum(i + 1)}"></button>`
-          )
-          .join('')}</div>`
-      : '';
+/* Scroll-driven cinematic hero: .hero is a tall scroll track, .hero__pin is the
+   sticky 100vh stage. The video is never played — its timeline is scrubbed by
+   the scroll position in public/assets/js/hero-scrub.js. */
+function heroSection(settings) {
   return `<section class="hero" data-hero id="hero">
-  <div class="hero__stage" data-hero-stage aria-hidden="true">
-    <div class="hero__layer hero__sky" data-depth="2"></div>
-    <div class="hero__layer hero__photo" data-depth="8"></div>
-    <div class="hero__layer hero__foreground" data-depth="16"></div>
-    <div class="hero__glow"></div>
+  <div class="hero__pin" data-hero-pin>
+  <div class="hero__media" aria-hidden="true">
+    <div class="hero__poster"></div>
+    <video class="hero__video" data-hero-video
+      data-src-desktop="/assets/video/hero-scrub-desktop.mp4"
+      data-src-mobile="/assets/video/hero-scrub-mobile.mp4"
+      muted playsinline preload="auto" tabindex="-1"></video>
     <div class="hero__scrim"></div>
     <div class="hero__vignette"></div>
   </div>
   <div class="container hero__inner">
-    <div class="hero__content">
+    <div class="hero__content" data-hero-copy>
       <p class="hero__label" data-hero-line style="--d:0">${esc(settings.heroLabel)}</p>
       <h1 class="hero__title" data-hero-line style="--d:1">${esc(settings.heroTitle).replace(/\n/g, '<br>')}</h1>
       <p class="hero__subtitle" data-hero-line style="--d:2">${esc(settings.heroSubtitle)}</p>
@@ -92,13 +86,14 @@ function heroSection(settings, slides) {
           ${icon('book')}<span>${esc(settings.heroPrimaryLabel)}</span>
         </a>
       </div>
-      ${dots}
     </div>
   </div>
   <a class="hero__scroll" href="#welcome" aria-label="رفتن به بخش بعدی">
     <span class="hero__scroll-line" aria-hidden="true"></span>
     <span class="hero__scroll-text">اسکرول کنید</span>
   </a>
+  <div class="hero__rail" aria-hidden="true"><span class="hero__rail-bar" data-hero-rail></span></div>
+  </div>
 </section>`;
 }
 
@@ -455,9 +450,8 @@ function contactSection(settings) {
 /* ------------------------------------------------------------------ page */
 
 function homePage({ settings, user }) {
-  const slides = store.published('slides');
   const body = [
-    heroSection(settings, slides),
+    heroSection(settings),
     welcomeSection(settings),
     cardsSection(),
     statsSection(),
